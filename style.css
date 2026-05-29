@@ -30,3 +30,18 @@ button{
   cursor:pointer;
   font-size:16px;
 }
+.about{
+  padding:100px 20px;
+  text-align:center;
+}
+
+.about h2{
+  font-size:40px;
+  margin-bottom:20px;
+}
+
+.about p{
+  max-width:700px;
+  margin:auto;
+  line-height:1.8;
+}
