@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Deepak Kumar AI/ML Portfolio Website">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="./images/profile-pic.png">
   <title>Deepak Kumar | Portfolio</title>
 
   <link rel="stylesheet" href="style.css">
@@ -23,7 +26,7 @@
 </nav>
 
   <section class="hero">
-  <img src="pic (1).png" class="profile-pic">
+  <img src="./images/deepak_logo.png" alt="Deepak Kumar" class="profile-pic">
 
   <div class="hero-content">
 
@@ -34,7 +37,7 @@
     </p>
 
     <div class="buttons">
-      <a href="https://github.com/22F3000107" target="_blank">
+      <a href="#projects">
       <button>View Project</button>
       </a>
       <a href="Deepak_Kumar_GenAI_Resume.pdf" download>
@@ -45,18 +48,20 @@
   </div>
 
 </section>
-<section class="about" id="about">
+<section class="about" id="about" data-aos="fade-up">
 
   <h2>About Me</h2>
 
   <p>
-    I am passionate about Machine Learning, Data Analytics, and AI-driven
-    applications. I enjoy building real-world projects, solving analytical
-    problems, and continuously learning new technologies.
+    I am an AI/ML engineer and Data Science student at IIT Madras passionate about building intelligent systems, agentic AI workflows, and scalable machine learning applications.
+
+    My work focuses on LLM-powered automation, conversational AI, ML pipelines, and backend AI systems using technologies like Python, Flask, Docker, XGBoost, and modern AI tooling.
+
+    I enjoy solving real-world problems through data-driven systems and continuously exploring Generative AI, workflow orchestration, and evaluation-driven AI development.
   </p>
 
 </section>
-<section class="skills" id="skills">
+<section class="skills" id="skills " data-aos="fade-up">
 
   <h2>Skills</h2>
 
@@ -68,74 +73,169 @@
     <div class="skill-card">Pandas</div>
     <div class="skill-card">Scikit-learn</div>
     <div class="skill-card">Power BI</div>
+    <div class="skill-card">NumPy</div>
+    <div class="skill-card">Matplotlib</div>
+    <div class="skill-card">Git/GitHub</div>
 
   </div>
 
 </section>
-<section class="projects" id="projects">
+<section class="projects" id="projects"  data-aos="fade-up">
 
   <h2>Projects</h2>
 
   <div class="project-container">
+    <!-- Malware Prediction -->
 
-    <div class="project-card">
+    <div class="project-card" data-aos="zoom-in">
+
       <div class="tech-stack">
         <span>Python</span>
-        <span>Scikit-learn</span>
+        <span>XGBoost</span>
         <span>Pandas</span>
       </div>
-
+      <img src="../images/malware-prediction.png" class="project-img">
       <h3>Malware Prediction System</h3>
 
       <p>
-        Machine learning model for detecting malicious software using
-        classification algorithms and feature engineering.
+        Built an XGBoost-based malware detection pipeline with feature engineering and hyperparameter tuning, improving classification accuracy by 12% on a real-world dataset.
       </p>
 
-      <a href="https://github.com/22F3000107" target="_blank">
-        <button>GitHub</button>
+      <a href="projects/malware.html" target="_blank">
+      <button>View Project</button>
       </a>
 
     </div>
+    <!-- B2B Analytics -->
 
-    <div class="project-card">
+    <div class="project-card" data-aos="zoom-in">
+
       <div class="tech-stack">
        <span>Python</span>
-       <span>Scikit-learn</span>
        <span>Pandas</span>
-    </div>
-
+       <span>Matplotlib</span>
+       <span>Power BI</span>
+      </div>
+      <img src="../images/b2b-analytics.jpg" class="project-img">
       <h3>B2B Sales Analytics</h3>
 
-      <p>
-        Data analytics project focused on identifying top-performing
-        products and customer segments using visualization techniques.
+      <p> 
+        Analyzed customer and sales datasets to identify top-performing products, customer segments, and business insights using data visualization techniques.
       </p>
 
-      <a href="https://github.com/22F3000107" target="_blank">
-      <button>GitHub</button>
+      <a href="projects/b2b-analytics.html" target="_blank">
+      <button>View Project</button>
       </a>
 
     </div>
+    <!-- AI Automation -->
 
-    <div class="project-card">
+    <div class="project-card featured project">
+
       <div class="tech-stack">
        <span>Python</span>
-       <span>Scikit-learn</span>
-       <span>Pandas</span>
+       <span>Flask</span>
+       <span>Docker</span>
+       <span>LLM</span>
     </div>
-
-      <h3>AI Automation Tool</h3>
+    <img src="../images/dataworks.jpg" class="project-img">
+      <h3>DataWorks Automation</h3>
 
       <p>
-        AI-powered workflow automation project using prompt engineering
-        and intelligent automation concepts.
+        Built an LLM-powered agentic AI system capable of autonomous workflow execution including OCR, transcription, and web scraping using modular prompt orchestration pipelines.
       </p>
 
-      <a href="https://github.com/22F3000107" target="_blank">    
-        <button>GitHub</button>
+      <a href="projects/dataworks.html" target="_blank">    
+        <button>View Project</button>
       </a>
 
+    </div>
+    <!-- Life Skills App -->
+
+    <div class="project-card">
+
+      <div class="tech-stack">
+       <span>Python</span>
+       <span>React</span>
+       <span>JavaScript</span>
+    </div>
+    <img src="../images/life-skills.jpg" class="project-img">
+    <h3>Life Skills Application</h3>
+
+      <p>
+        Developed a modern learning and habit-building platform for children featuring quizzes, analytics dashboards, progress tracking, and responsive UI design.
+      </p>
+
+      <a href="projects/life-skills.html" target="_blank">    
+        <button>View Project</button>
+      </a>
+
+    </div>
+    <!-- Household Services -->
+
+    <div class="project-card">
+
+      <div class="tech-stack">
+       <span>Flask</span>
+       <span>Vue.js</span>
+       <span>PostgreSQL</span>
+       <span>Redis</span>
+    </div>
+      <img src="../images/services-app.jpg" class="project-img">
+      <h3>Household Service App</h3>
+
+      <p>
+        Built a multi-user household services platform with role-based access, booking workflows, admin controls, and asynchronous task processing using Celery and Redis.
+      </p>
+
+      <a href="projects/services-app.html" target="_blank">    
+        <button>View Project</button>
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="experience" id="experience" data-aos="fade-up">
+
+  <h2>Experience</h2>
+
+  <div class="experience-card">
+
+    <h3>Data Science Intern</h3>
+
+    <p>Built image classification pipelines involving preprocessing, augmentation, training, and evaluation while gaining exposure to LLM fundamentals and prompt engineering.</p>
+
+  </div>
+
+</section>
+
+<section class="certifications" id="certifications">
+
+  <h2>Certifications</h2>
+
+  <div class="cert-container">
+
+    <div class="cert-card">
+      <h3>AWS Cloud Foundations</h3>
+      <p>AWS Academy Graduate</p>
+    </div>
+
+    <div class="cert-card">
+      <h3>Prompt Engineering</h3>
+      <p>DeepLearning.ai</p>
+    </div>
+
+    <div class="cert-card">
+      <h3>PyTorch Programming</h3>
+      <p>IIT Madras</p>
+    </div>
+
+    <div class="cert-card">
+      <h3>Power BI</h3>
+      <p>Data Visualization</p>
     </div>
 
   </div>
@@ -156,17 +256,23 @@
   </a>
 
   <a href="https://www.linkedin.com/in/deepak-kumar-855999268/" target="_blank">
-    LinkedIn
-  </a>
-
+  LinkedIn
+</a>
 </div>
 
 </section>
 
-</body>
-</html>
 <footer>
 
   <p>© 2026 Deepak Kumar. All rights reserved.</p>
 
 </footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+  AOS.init();
+</script>
+
+</body>
+</html>
