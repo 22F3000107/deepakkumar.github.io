@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0d0c">
+<meta name="description" content="NagrikSetu — a Design Thinking project exploring a more guided, citizen-centred way to discover and navigate government services.">
+<title>NagrikSetu — Design Thinking Case Study | Deepak Kumar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+:root{--ng-bg:#0b0d0c;--ng-panel:#111613;--ng-line:rgba(190,220,180,.15);--ng-muted:#9da79b;--ng-text:#e8eee7;--ng-accent:#b4f36a}
+*{box-sizing:border-box}
+body{background:var(--ng-bg);color:var(--ng-text);font-family:Manrope, sans-serif}
+.ng-wrap{width:min(1040px,calc(100% - 44px));margin:auto}
+.ng-top{display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:1px solid var(--ng-line)}
+.ng-brand{font-weight:800;color:var(--ng-text);text-decoration:none;font-size:18px}
+.ng-brand span{color:var(--ng-accent)}
+.ng-back,.ng-top small,.ng-label,.ng-index,.ng-meta span,.ng-step small{font-family:"DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.ng-back{font-size:10px;color:var(--ng-muted);text-decoration:none}
+.ng-hero{padding:82px 0 68px;border-bottom:1px solid var(--ng-line)}
+.ng-label{font-size:10px;color:var(--ng-accent)}
+.ng-hero h1{font-size:clamp(42px,8vw,82px);line-height:1.02;letter-spacing:-.065em;margin:22px 0}
+.ng-hero h1 em,.ng-section h2 em{color:var(--ng-accent);font-style:normal}
+.ng-lede{font-size:clamp(16px,2vw,19px);line-height:1.8;color:#bdc7ba;max-width:760px}
+.ng-meta{display:flex;gap:34px;flex-wrap:wrap;margin-top:34px}
+.ng-meta div{display:grid;gap:8px}
+.ng-meta span{font-size:9px;color:var(--ng-muted)}
+.ng-meta strong{font-size:12px;font-weight:600}
+.ng-prototype-link{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:13px 18px;border:1px solid var(--ng-accent);border-radius:3px;color:#0b0d0c;background:var(--ng-accent);font:700 11px "DM Mono",monospace;letter-spacing:.06em;text-decoration:none;text-transform:uppercase;transition:transform .2s ease,background .2s ease}.ng-prototype-link:hover{transform:translateY(-2px);background:#c8ff88}.ng-prototype-link span{font-size:15px;line-height:1}.ng-callout{margin:30px 0 0;padding:18px 20px;border-left:2px solid var(--ng-accent);background:rgba(180,243,106,.045);color:#c7d0c4;font-size:12px;line-height:1.8;max-width:760px}
+.ng-section{padding:62px 0;border-bottom:1px solid var(--ng-line)}
+.ng-section-head{display:grid;grid-template-columns:.7fr 1.3fr;gap:34px;margin-bottom:30px}
+.ng-index{font-size:10px;color:var(--ng-accent)}
+.ng-section h2{font-size:clamp(27px,4vw,42px);letter-spacing:-.045em;line-height:1.15;margin:0}
+.ng-section p{color:#aeb8ab;font-size:14px;line-height:1.9}
+.ng-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ng-card{padding:22px;border:1px solid var(--ng-line);background:rgba(255,255,255,.018)}
+.ng-card h3{font-size:15px;margin:0 0 10px}
+.ng-card p{font-size:12px;margin:0}
+.ng-card .ng-num{font:10px "DM Mono",monospace;color:var(--ng-accent);display:block;margin-bottom:13px}
+.ng-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:24px}
+.ng-step{padding:18px 15px;border:1px solid var(--ng-line);min-height:150px}
+.ng-step small{font-size:9px;color:var(--ng-accent)}
+.ng-step strong{display:block;font-size:14px;margin:12px 0 8px}
+.ng-step p{font-size:11px;line-height:1.7;margin:0}
+.ng-list{padding-left:18px;color:#aeb8ab;font-size:13px;line-height:2}
+.ng-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.ng-tags span{font:9px "DM Mono",monospace;color:#c7d0c4;border:1px solid var(--ng-line);padding:7px 9px}
+.ng-footer{padding:30px 0 48px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--ng-muted);font:9px "DM Mono",monospace;letter-spacing:.08em}
+.ng-footer a{color:var(--ng-accent);text-decoration:none}
+@media(max-width:700px){.ng-section-head{grid-template-columns:1fr;gap:12px}.ng-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.ng-grid{grid-template-columns:1fr}.ng-hero{padding:58px 0 48px}}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<header class="ng-wrap ng-top">
+<a class="ng-brand" href="../index.html">DK<span>.</span></a>
+<a class="ng-back" href="../index.html#work">← BACK TO PROJECTS</a>
+</header>
+<main class="ng-wrap">
+<section class="ng-hero">
+<p class="ng-label">DESIGN THINKING · CITIZEN-CENTRED PRODUCT CONCEPT</p>
+<h1>NagrikSetu:<br><em>bridging citizens</em><br>to public services.</h1>
+<p class="ng-lede">A team Design Thinking project exploring how citizens could move from uncertainty about government schemes and services to a clearer, more guided next step.</p>
+<div class="ng-meta">
+<div><span>MY CONTRIBUTION</span><strong>Solve phase · Ideation · Prototype</strong></div>
+<div><span>TEAM</span><strong>Team 11 · Four members</strong></div>
+<div><span>METHOD</span><strong>Empathize · Analyze · Solve · Test</strong></div>
+<div><span>FORMAT</span><strong>Interactive prototype</strong></div>
+</div>
+<a class="ng-prototype-link" href="https://nagriksetu-virid.vercel.app/" target="_blank" rel="noopener noreferrer">View live prototype <span>↗</span></a>
+<div class="ng-callout"><strong>Project context:</strong> NagrikSetu was developed as a collaborative academic Design Thinking project. This page describes the team process and prototype, while highlighting my contribution to the Solve phase. It does not imply that the prototype is a live government service or has production integrations.</div>
+</section>
+
+<section class="ng-section">
+<div class="ng-section-head"><span class="ng-index">01 / THE CHALLENGE</span><h2>Access can be difficult even when a service <em>exists.</em></h2></div>
+<p>The team explored a recurring citizen problem: people may not know which scheme is relevant to them, whether they qualify, what documents they need, where to apply, or how to understand what happens after submission. Information and application journeys can feel fragmented from the citizen's point of view.</p>
+<p>We framed the opportunity around guidance across the journey — not simply presenting another directory of scheme links.</p>
+</section>
+
+<section class="ng-section">
+<div class="ng-section-head"><span class="ng-index">02 / DESIGN THINKING PROCESS</span><h2>Research first. Then frame, create and <em>learn.</em></h2></div>
+<div class="ng-steps">
+<div class="ng-step"><small>PHASE 01</small><strong>Empathize</strong><p>Team research included semi-structured interviews, personas and Customer Journey Maps to understand user needs and friction.</p></div>
+<div class="ng-step"><small>PHASE 02</small><strong>Analyze</strong><p>Multi-Why analysis helped connect individual service problems to a broader root cause: fragmented, process-centred journeys.</p></div>
+<div class="ng-step"><small>PHASE 03</small><strong>Solve</strong><p>We used structured ideation to explore concepts and translate selected ideas into an interactive prototype.</p></div>
+<div class="ng-step"><small>PHASE 04</small><strong>Test</strong><p>Peer critique and user feedback exposed usability issues and opportunities for iteration.</p></div>
+</div>
+<p style="margin-top:20px">The team's final viva material records 12 semi-structured interviews, 12 Customer Journey Maps, 24 TRIZ concepts and two Ritual Dissent rounds. These are team-level activities, not individual accomplishments.</p>
+</section>
+
+<section class="ng-section">
+<div class="ng-section-head"><span class="ng-index">03 / MY CONTRIBUTION</span><h2>Turning research insights into a <em>product experience.</em></h2></div>
+<p>My primary presentation and contribution focus was the Solve phase. I worked with the team to move from problem framing and ideation toward a coherent citizen-facing prototype and to explain the product decisions behind it.</p>
+<div class="ng-grid">
+<article class="ng-card"><span class="ng-num">01 / IDEATION</span><h3>Explore possible interventions</h3><p>Contributed to the team's TRIZ-based ideation process, considering ways to make discovery, eligibility understanding and service navigation more approachable.</p></article>
+<article class="ng-card"><span class="ng-num">02 / CONCEPT SELECTION</span><h3>Prioritize a guided journey</h3><p>Helped connect selected ideas into a journey that starts with a citizen's need and moves toward potentially relevant schemes and next steps.</p></article>
+<article class="ng-card"><span class="ng-num">03 / PROTOTYPING</span><h3>Explain the main user flow</h3><p>Presented the prototype flow from Home and Find Schemes through eligibility questions, recommendations, scheme details and application assistance.</p></article>
+<article class="ng-card"><span class="ng-num">04 / PRODUCT THINKING</span><h3>Evaluate the product concept</h3><p>Explained desirability, feasibility, viability and future scope, while distinguishing a demonstrated prototype experience from production capability.</p></article>
+</div>
+</section>
+
+<section class="ng-section">
+<div class="ng-section-head"><span class="ng-index">04 / THE PROTOTYPE</span><h2>A guided path from a need to a <em>next step.</em></h2></div>
+<p>The prototype was designed around a core journey rather than a set of disconnected screens.</p>
+<p><a href="https://nagriksetu-virid.vercel.app/" target="_blank" rel="noopener noreferrer" style="color:var(--ng-accent);text-decoration:underline;text-underline-offset:4px">Open the interactive NagrikSetu prototype ↗</a></p>
+<ol class="ng-list">
+<li><strong>Start with a need:</strong> begin from what the citizen is trying to do.</li>
+<li><strong>Find schemes:</strong> explore potentially relevant government schemes.</li>
+<li><strong>Understand eligibility:</strong> answer contextual questions to narrow the options.</li>
+<li><strong>Review recommendations:</strong> inspect suggested schemes and their details.</li>
+<li><strong>Prepare to apply:</strong> view benefit information, eligibility and document requirements.</li>
+<li><strong>Follow the journey:</strong> explore the intended application-assistance and tracking experience.</li>
+</ol>
+<p>Additional concepts represented in the team's prototype plan included Bolo voice interaction, Proxy / People I Help, Business/MSME, Hospital Finder, Contact Support and Discussion Forum.</p>
+<div class="ng-callout">The prototype communicates an intended user experience. Verified government data, secure document handling, multilingual support, external application integrations and reliable real-time status tracking would require further engineering and validation before a production launch.</div>
+</section>
+
+<section class="ng-section">
+<div class="ng-section-head"><span class="ng-index">05 / TESTING & ITERATION</span><h2>Feedback showed where the experience needed <em>more clarity.</em></h2></div>
+<p>The team's testing material captured feedback about the overall interface and the gaps that could affect trust and usability. Examples included requests for clearer estimated processing times, better voice interaction, more focused search, stronger business/MSME coverage and support for caregivers managing applications for family members.</p>
+<div class="ng-grid">
+<article class="ng-card"><span class="ng-num">FEEDBACK THEME</span><h3>Guidance and accessibility</h3><p>Users highlighted the importance of an approachable interface and additional support for people who may need help navigating digital services.</p></article>
+<article class="ng-card"><span class="ng-num">FEEDBACK THEME</span><h3>Visibility and confidence</h3><p>Feedback pointed to clearer application timelines, status visibility and more confidence in information such as hospital/service listings.</p></article>
+<article class="ng-card"><span class="ng-num">PROTOTYPE ISSUES</span><h3>Interaction reliability</h3><p>The team documented issues such as non-working navigation, search and calls to action, a missing form screen and problems in the voice flow.</p></article>
+<article class="ng-card"><span class="ng-num">ITERATION DIRECTION</span><h3>Respond to what users raised</h3><p>Proposed iteration areas included contact support, discussion, family/dependent profiles, manual status updates, language selection and document checklists.</p></article>
+</div>
+<p>These are documented feedback and iteration themes from the team material. The final implementation status of each proposed change should be checked against the final prototype before describing it as completed.</p>
+</section>
+
+<section class="ng-section">
+<div class="ng-section-head"><span class="ng-index">06 / PRODUCT REFLECTION</span><h2>What this project taught me about <em>building for people.</em></h2></div>
+<div class="ng-grid">
+<article class="ng-card"><h3>Desirability</h3><p>A useful service should reduce the effort of figuring out where to start, what applies and what to do next.</p></article>
+<article class="ng-card"><h3>Feasibility</h3><p>A convincing interface is only one layer. A real service would need reliable data, privacy safeguards, accessibility and dependable integrations.</p></article>
+<article class="ng-card"><h3>Viability</h3><p>Partnerships with public institutions, NGOs and service organisations were considered as possible sustainability paths; these remain hypotheses to validate.</p></article>
+<article class="ng-card"><h3>Iteration</h3><p>Testing should influence product decisions. It is not just a final check after the screens have been designed.</p></article>
+</div>
+</section>
+
+<section class="ng-section">
+<div class="ng-section-head"><span class="ng-index">07 / NEXT STEPS</span><h2>From academic prototype to a <em>validated service.</em></h2></div>
+<ul class="ng-list">
+<li>Validate the most important user journeys with a larger and more diverse group.</li>
+<li>Establish a process for verifying scheme information and showing when it was last checked.</li>
+<li>Design secure handling for personal information and uploaded documents.</li>
+<li>Evaluate multilingual and voice-based access with intended users.</li>
+<li>Explore dependable integrations for application submission and status information.</li>
+</ul>
+<div class="ng-tags"><span>DESIGN THINKING</span><span>USER RESEARCH</span><span>TRIZ IDEATION</span><span>PROTOTYPING</span><span>USABILITY FEEDBACK</span><span>PRODUCT THINKING</span></div>
+</section>
+</main>
+<footer class="ng-wrap ng-footer">
+<span>DEEPAK KUMAR · DESIGN THINKING PROJECT</span>
+<a href="../index.html#work">← BACK TO PORTFOLIO</a>
+<span>© 2026</span>
+</footer>
+</body>
+</html>

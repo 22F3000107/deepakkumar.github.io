@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Industry.AI Offline Face Recognition case study by Deepak Kumar: an offline OpenCV face detection and recognition prototype using YuNet and SFace ONNX.">
+  <meta name="theme-color" content="#0b0d0c">
+  <meta property="og:title" content="Industry.AI — Offline Face Recognition | Deepak Kumar">
+  <meta property="og:description" content="An offline face-recognition prototype using OpenCV, YuNet and SFace ONNX.">
+  <title>Industry.AI — Offline Face Recognition | Deepak Kumar</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .case-wrap{max-width:1000px;padding-top:76px;padding-bottom:100px}
+    .case-hero{padding:30px 0 58px;border-bottom:1px solid #344034}
+    .case-kicker,.case-label,.case-meta-label{font:10px 'DM Mono',monospace;letter-spacing:.13em;color:#a7c879;text-transform:uppercase}
+    .case-title{max-width:900px;font-size:clamp(42px,7vw,76px);letter-spacing:-.055em;line-height:1.04;margin:22px 0}
+    .case-subtitle{font-size:clamp(18px,2.5vw,23px);color:#b7f36b;margin:0 0 20px}
+    .case-intro{max-width:760px;font-size:16px;line-height:1.9;color:#aab3aa;margin:0}
+    .case-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    .case-button{display:inline-flex;align-items:center;gap:12px;padding:13px 17px;border:1px solid #53634d;color:#e8eee7;text-decoration:none;font-size:12px;transition:.2s}
+    .case-button.primary{background:#b7f36b;color:#10150e;border-color:#b7f36b;font-weight:700}
+    .case-button:hover{border-color:#b7f36b;color:#b7f36b}
+    .case-button.primary:hover{background:#c8ff82;color:#10150e}
+    .case-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:42px}
+    .case-meta-item{border-left:1px solid #465342;padding-left:14px}
+    .case-meta-value{display:block;color:#e1e9df;font-size:13px;margin-top:8px;line-height:1.6}
+    .case-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:25px}
+    .case-tags span{border:1px solid #344034;padding:7px 10px;color:#c4d0c0;font:10px 'DM Mono',monospace}
+    .case-section{display:grid;grid-template-columns:180px minmax(0,1fr);gap:28px;padding:36px 0;border-bottom:1px solid #344034}
+    .case-section h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.035em;margin:0 0 14px}
+    .case-section p{color:#aab3aa;line-height:1.9;margin:0 0 14px;font-size:14px}
+    .case-section p:last-child{margin-bottom:0}
+    .case-list{padding-left:19px;margin:16px 0 0;color:#aab3aa}
+    .case-list li{padding:0 0 10px 5px;line-height:1.8;font-size:14px}
+    .pipeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:22px}
+    .pipeline-step{min-height:126px;padding:15px 12px;background:#141a14;border:1px solid #344034}
+    .pipeline-step b{display:block;color:#b7f36b;font:10px 'DM Mono',monospace;margin-bottom:12px}
+    .pipeline-step strong{display:block;color:#e2e9df;font-size:12px;line-height:1.5}
+    .pipeline-step small{display:block;color:#929d90;font-size:10px;line-height:1.6;margin-top:7px}
+    .metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+    .metric{padding:19px;border:1px solid #344034;background:#141a14}
+    .metric strong{display:block;font-size:clamp(25px,4vw,34px);color:#b7f36b;letter-spacing:-.04em}
+    .metric span{display:block;margin-top:7px;color:#aab3aa;font-size:11px;line-height:1.6}
+    .engineering-note{padding:20px 22px;background:#141a14;border:1px solid #344034;margin-top:20px}
+    .engineering-note strong{display:block;color:#dce8d5;font-size:13px;margin-bottom:8px}
+    .engineering-note p{font-size:13px;margin:0}
+    .case-bottom{margin-top:54px;padding:28px;background:#141a14;border:1px solid #344034;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .case-bottom h2{font-size:22px;margin:9px 0 0}
+    .case-bottom a{color:#b7f36b;text-decoration:none;font-size:12px}
+    .case-footer{margin-top:30px}
+    @media(max-width:760px){.pipeline{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:700px){
+      .case-wrap{padding-top:48px}
+      .case-section{grid-template-columns:1fr;gap:14px}
+      .case-meta{grid-template-columns:1fr 1fr}
+      .case-bottom{align-items:flex-start;flex-direction:column}
+    }
+    @media(max-width:480px){.case-meta,.metric-grid,.pipeline{grid-template-columns:1fr}.case-title{letter-spacing:-.045em}}
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <a class="wordmark" href="../index.html">DK<span>.</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="../index.html#work">Selected work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="../Deepak_Kumar_Applied_AI_Resume.pdf" target="_blank" rel="noopener">Résumé <span>↗</span></a>
+  </header>
+
+  <main class="wrap case-wrap">
+    <section class="case-hero">
+      <p class="case-kicker">PROJECT CASE STUDY / 04 — COMPUTER VISION</p>
+      <h1 class="case-title">Offline Face<br><em>Recognition.</em></h1>
+      <p class="case-subtitle">Local computer vision · Known-person matching · Unknown rejection</p>
+      <p class="case-intro">An offline face-recognition prototype that compares faces detected in group photos against a locally stored set of named reference images. It uses OpenCV's YuNet detector and SFace ONNX recognition model to generate and compare face representations, with an Unknown outcome when a match does not meet the configured similarity threshold.</p>
+      <div class="case-tags">
+        <span>Python</span><span>OpenCV</span><span>YuNet</span><span>SFace ONNX</span><span>NumPy</span><span>Streamlit</span>
+      </div>
+      <div class="case-actions">
+        <a class="case-button primary" href="https://github.com/22F3000107/industry-ai-offline-face-recognition" target="_blank" rel="noopener">View source on GitHub <span>↗</span></a>
+        <a class="case-button" href="../index.html#work">Back to selected work <span>↗</span></a>
+      </div>
+      <div class="case-meta">
+        <div class="case-meta-item"><span class="case-meta-label">PROJECT CONTEXT</span><span class="case-meta-value">ML internship selection take-home project</span></div>
+        <div class="case-meta-item"><span class="case-meta-label">EXECUTION</span><span class="case-meta-value">Local / offline workflow</span></div>
+        <div class="case-meta-item"><span class="case-meta-label">INTERFACE</span><span class="case-meta-value">Streamlit prototype</span></div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-label">01 / CONTEXT</div>
+      <div>
+        <h2>A local matching workflow for group photos.</h2>
+        <p>This project was developed as a machine-learning internship selection take-home assignment for Industry.AI. It is a technical project completed during the selection process, not an Industry.AI internship or employment role.</p>
+        <p>The task was to compare faces in input group photos with a collection of named reference photos, identify suitable known matches and label unmatched faces as Unknown. The workflow was designed to run locally without depending on a hosted recognition service.</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-label">02 / IMPLEMENTATION</div>
+      <div>
+        <h2>Separate reference preparation from photo inference.</h2>
+        <p>The implementation uses a detector-recognizer pipeline. Reference-image embeddings are prepared and stored locally so the reference set does not need to be regenerated for every group-photo comparison.</p>
+        <ul class="case-list">
+          <li><strong>Reference enrollment:</strong> process named reference photos and generate face representations.</li>
+          <li><strong>Local storage:</strong> save reference embeddings in a NumPy archive for reuse.</li>
+          <li><strong>Group-photo inference:</strong> detect individual faces in an input photo and generate their recognition representations.</li>
+          <li><strong>Similarity comparison:</strong> compare detected faces with stored reference representations.</li>
+          <li><strong>Decision output:</strong> return a known identity or Unknown based on the configured threshold.</li>
+          <li><strong>Review interface:</strong> use a local Streamlit interface to run the workflow and inspect results.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-label">03 / PIPELINE</div>
+      <div>
+        <h2>From reference images to a match decision.</h2>
+        <p>The processing stages keep detection, representation generation and matching distinct, making the workflow easier to reason about and test.</p>
+        <div class="pipeline">
+          <div class="pipeline-step"><b>STEP 01</b><strong>Reference images</strong><small>Named local photos form the enrolled identity set.</small></div>
+          <div class="pipeline-step"><b>STEP 02</b><strong>YuNet detection</strong><small>Locate face regions in reference and group images.</small></div>
+          <div class="pipeline-step"><b>STEP 03</b><strong>SFace embeddings</strong><small>Generate face representations using the ONNX model.</small></div>
+          <div class="pipeline-step"><b>STEP 04</b><strong>Similarity check</strong><small>Compare detected faces with saved references.</small></div>
+          <div class="pipeline-step"><b>STEP 05</b><strong>Identity / Unknown</strong><small>Apply the configured threshold to decide the output.</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-label">04 / EVALUATION</div>
+      <div>
+        <h2>Recorded results on a limited test set.</h2>
+        <p>During project evaluation, I reviewed recognition outcomes and confidence margins across a recorded set of mixed test images. At the configured threshold of 0.363, the recorded checks were:</p>
+        <div class="metric-grid">
+          <div class="metric"><strong>49 / 50</strong><span>Known-identity matches recorded in the evaluation.</span></div>
+          <div class="metric"><strong>19 / 20</strong><span>Unknown identities correctly rejected in the evaluation.</span></div>
+          <div class="metric"><strong>0.363</strong><span>Configured similarity threshold used for the reported checks.</span></div>
+        </div>
+        <div class="engineering-note">
+          <strong>How to interpret these numbers</strong>
+          <p>These are results from the project's recorded test set, not a benchmark of general face-recognition accuracy. They do not establish performance across different populations, lighting, camera quality, poses or real-world deployment conditions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-label">05 / ENGINEERING</div>
+      <div>
+        <h2>Why the offline design mattered.</h2>
+        <p>Keeping model files, reference images and generated embeddings on the local machine made the prototype usable without sending face images to a remote recognition API. Separating enrollment from inference also reduced repeated processing of the same reference set.</p>
+        <p>The implementation was developed and tested on an Apple Silicon Mac environment using Python, OpenCV, YuNet and SFace ONNX, with Streamlit providing the local interface.</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-label">06 / LIMITATIONS</div>
+      <div>
+        <h2>A prototype, not an identity-verification product.</h2>
+        <p>Recognition thresholds can trade off false matches against missed matches. Results can also vary with face size, pose, lighting, occlusion and image quality. The recorded evaluation is limited and should not be treated as evidence of production readiness or suitability for consequential identity decisions.</p>
+        <p>This project demonstrates a local computer-vision workflow and evaluation process; it is not a production biometric verification system.</p>
+      </div>
+    </section>
+
+    <section class="case-bottom">
+      <div>
+        <p class="case-label">MORE PROJECTS</p>
+        <h2>Explore the rest of my work.</h2>
+      </div>
+      <a href="../index.html#work">← Back to selected projects</a>
+    </section>
+  </main>
+
+  <footer class="footer wrap case-footer">
+    <a class="wordmark" href="../index.html">DK<span>.</span></a>
+    <span>DEEPAK KUMAR · APPLIED AI & PYTHON DEVELOPMENT</span>
+    <a href="#top">BACK TO TOP ↑</a>
+    <span>© 2026</span>
+  </footer>
+</body>
+</html>

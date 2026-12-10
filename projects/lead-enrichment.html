@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Case study: Autonomous Lead Enrichment Agent — browser research, LLM-assisted structured extraction and Pydantic validation by Deepak Kumar.">
+  <meta name="theme-color" content="#0b0d0c">
+  <meta property="og:title" content="Autonomous Lead Enrichment Agent | Deepak Kumar">
+  <meta property="og:description" content="A Python workflow combining browser research, LLM-assisted extraction and structured validation.">
+  <title>Autonomous Lead Enrichment Agent | Deepak Kumar</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .case-wrap{max-width:1000px;padding-top:76px;padding-bottom:100px}
+    .case-hero{padding:30px 0 58px;border-bottom:1px solid #344034}
+    .case-kicker,.case-label,.case-meta-label{font:10px 'DM Mono',monospace;letter-spacing:.13em;color:#a7c879;text-transform:uppercase}
+    .case-title{max-width:900px;font-size:clamp(42px,7vw,76px);letter-spacing:-.055em;line-height:1.04;margin:22px 0}
+    .case-subtitle{font-size:clamp(18px,2.5vw,23px);color:#b7f36b;margin:0 0 20px}
+    .case-intro{max-width:760px;font-size:16px;line-height:1.9;color:#aab3aa;margin:0}
+    .case-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    .case-button{display:inline-flex;align-items:center;gap:12px;padding:13px 17px;border:1px solid #53634d;color:#e8eee7;text-decoration:none;font-size:12px;transition:.2s}
+    .case-button.primary{background:#b7f36b;color:#10150e;border-color:#b7f36b;font-weight:700}
+    .case-button:hover{border-color:#b7f36b;color:#b7f36b}
+    .case-button.primary:hover{background:#c8ff82;color:#10150e}
+    .case-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:42px}
+    .case-meta-item{border-left:1px solid #465342;padding-left:14px}
+    .case-meta-value{display:block;color:#e1e9df;font-size:13px;margin-top:8px;line-height:1.6}
+    .case-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:25px}
+    .case-tags span{border:1px solid #344034;padding:7px 10px;color:#c4d0c0;font:10px 'DM Mono',monospace}
+    .case-section{display:grid;grid-template-columns:180px minmax(0,1fr);gap:28px;padding:36px 0;border-bottom:1px solid #344034}
+    .case-section h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.035em;margin:0 0 14px}
+    .case-section p{color:#aab3aa;line-height:1.9;margin:0 0 14px;font-size:14px}
+    .case-section p:last-child{margin-bottom:0}
+    .case-list{padding-left:19px;margin:16px 0 0;color:#aab3aa}
+    .case-list li{padding:0 0 10px 5px;line-height:1.8;font-size:14px}
+    .workflow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+    .workflow-step{position:relative;min-height:116px;padding:16px 13px;background:#141a14;border:1px solid #344034}
+    .workflow-step b{display:block;color:#b7f36b;font:10px 'DM Mono',monospace;margin-bottom:13px}
+    .workflow-step strong{display:block;color:#e2e9df;font-size:13px;line-height:1.5}
+    .workflow-step small{display:block;color:#929d90;font-size:11px;line-height:1.6;margin-top:7px}
+    .engineering-note{padding:20px 22px;background:#141a14;border:1px solid #344034;margin-top:20px}
+    .engineering-note strong{display:block;color:#dce8d5;font-size:13px;margin-bottom:8px}
+    .engineering-note p{font-size:13px;margin:0}
+    .case-bottom{margin-top:54px;padding:28px;background:#141a14;border:1px solid #344034;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .case-bottom h2{font-size:22px;margin:9px 0 0}
+    .case-bottom a{color:#b7f36b;text-decoration:none;font-size:12px}
+    .case-footer{margin-top:30px}
+    @media(max-width:700px){
+      .case-wrap{padding-top:48px}
+      .case-section{grid-template-columns:1fr;gap:14px}
+      .case-meta{grid-template-columns:1fr 1fr}
+      .workflow{grid-template-columns:1fr 1fr}
+      .case-bottom{align-items:flex-start;flex-direction:column}
+    }
+    @media(max-width:420px){
+      .case-meta,.workflow{grid-template-columns:1fr}
+      .case-title{letter-spacing:-.045em}
+    }
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <a class="wordmark" href="../index.html">DK<span>.</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="../index.html#work">Selected work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="../Deepak_Kumar_Applied_AI_Resume.pdf" target="_blank" rel="noopener">Résumé <span>↗</span></a>
+  </header>
+
+  <main class="wrap case-wrap">
+    <section class="case-hero">
+      <p class="case-kicker">PROJECT CASE STUDY / 02 — AGENTIC AI</p>
+      <h1 class="case-title">Autonomous Lead<br><em>Enrichment Agent.</em></h1>
+      <p class="case-subtitle">Browser research · LLM-assisted extraction · Structured validation</p>
+      <p class="case-intro">A Python-based workflow that researches company websites and turns relevant public webpage content into structured business information. The project combines browser automation with an LLM extraction step and explicit validation so downstream data is easier to inspect and use.</p>
+      <div class="case-tags">
+        <span>Python</span><span>Playwright</span><span>Groq API</span><span>GPT-OSS 20B</span><span>Pydantic</span><span>JSON / CSV</span>
+      </div>
+      <div class="case-actions">
+        <a class="case-button primary" href="https://github.com/22F3000107/softwarebrio-ai-agent" target="_blank" rel="noopener">View source on GitHub <span>↗</span></a>
+        <a class="case-button" href="../index.html#work">Back to selected work <span>↗</span></a>
+      </div>
+      <div class="case-meta">
+        <div class="case-meta-item"><span class="case-meta-label">PROJECT TYPE</span><span class="case-meta-value">Agentic workflow / automation</span></div>
+        <div class="case-meta-item"><span class="case-meta-label">MY INVOLVEMENT</span><span class="case-meta-value">Assisted implementation and integration</span></div>
+        <div class="case-meta-item"><span class="case-meta-label">OUTPUT</span><span class="case-meta-value">Validated structured records and exports</span></div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-label">01 / THE PROBLEM</div>
+      <div>
+        <h2>Company research is repetitive and unstructured.</h2>
+        <p>Useful company details can be spread across multiple pages rather than presented in one consistent format. Manually locating, extracting and organizing those details makes the research process repetitive and can make the resulting records inconsistent.</p>
+        <p>The project explores how browser automation and an LLM can help collect relevant information while retaining evidence from the source pages.</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-label">02 / MY CONTRIBUTION</div>
+      <div>
+        <h2>Connecting browser research to structured outputs.</h2>
+        <p>My involvement included assisting with browser-based website research and data extraction, integrating an LLM for structured information extraction, and validating generated outputs with Pydantic schemas.</p>
+        <ul class="case-list">
+          <li>Used Python and Playwright for website navigation and page-content collection.</li>
+          <li>Supported conditional discovery of relevant company pages, including <code>/about</code>, <code>/contact</code> and <code>/team</code> routes.</li>
+          <li>Integrated the Groq-hosted GPT-OSS 20B model to extract structured business information from collected page content.</li>
+          <li>Used Pydantic schemas to validate the shape and types of model-generated records.</li>
+          <li>Supported JSON and CSV exports for downstream review and use.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-label">03 / WORKFLOW</div>
+      <div>
+        <h2>From website discovery to validated records.</h2>
+        <p>The workflow separates page research, model-assisted extraction and validation into understandable stages.</p>
+        <div class="workflow">
+          <div class="workflow-step"><b>STEP 01</b><strong>Website research</strong><small>Navigate relevant company pages with Playwright.</small></div>
+          <div class="workflow-step"><b>STEP 02</b><strong>Content extraction</strong><small>Collect useful webpage text for the extraction step.</small></div>
+          <div class="workflow-step"><b>STEP 03</b><strong>LLM extraction</strong><small>Use GPT-OSS 20B through the Groq API to structure information.</small></div>
+          <div class="workflow-step"><b>STEP 04</b><strong>Validation & export</strong><small>Validate with Pydantic and prepare JSON / CSV output.</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-label">04 / ENGINEERING</div>
+      <div>
+        <h2>Making model output easier to trust and inspect.</h2>
+        <p>A key engineering concern was that valid-looking model output is not automatically reliable. The extraction step therefore needed a clear boundary between generated text and the structured records expected by the rest of the workflow.</p>
+        <div class="engineering-note">
+          <strong>Schema validation and source grounding</strong>
+          <p>The project used Pydantic validation and source-snippet grounding to make extracted fields more traceable. Nullable fields and per-field confidence indicators help represent missing or uncertain information rather than forcing unsupported values into a record.</p>
+        </div>
+        <div class="engineering-note">
+          <strong>Failure handling</strong>
+          <p>Retry handling and conditional page discovery support cases where an expected page or extraction result is not immediately available. These measures improve resilience, but do not guarantee that every website or model response will produce a complete record.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-label">05 / LEARNINGS</div>
+      <div>
+        <h2>Reliable AI workflows need more than a prompt.</h2>
+        <p>This project reinforced the importance of combining browser automation, careful input selection, structured output schemas and explicit validation. It also highlighted the need to preserve evidence and represent uncertainty when extracting information from public webpages.</p>
+        <p>It provided practical exposure to coordinating deterministic software steps with probabilistic model output.</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-label">06 / SCOPE & LIMITATIONS</div>
+      <div>
+        <h2>A project implementation, not a claim of production deployment.</h2>
+        <p>My contribution was assisted rather than sole ownership of the complete system. This case study describes the workflow and engineering elements represented in the project; it does not claim production-scale deployment, guaranteed extraction accuracy, or verified business impact.</p>
+        <p>Website structure, page availability and content quality vary, and model-generated fields still require appropriate validation and human review.</p>
+      </div>
+    </section>
+
+    <section class="case-bottom">
+      <div>
+        <p class="case-label">MORE PROJECTS</p>
+        <h2>Explore the rest of my work.</h2>
+      </div>
+      <a href="../index.html#work">← Back to selected projects</a>
+    </section>
+  </main>
+
+  <footer class="footer wrap case-footer">
+    <a class="wordmark" href="../index.html">DK<span>.</span></a>
+    <span>DEEPAK KUMAR · APPLIED AI & PYTHON DEVELOPMENT</span>
+    <a href="#top">BACK TO TOP ↑</a>
+    <span>© 2026</span>
+  </footer>
+</body>
+</html>

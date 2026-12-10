@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="JobPilot AI case study by Deepak Kumar: a full-stack job discovery and profile-matching application built with Flask, Vue.js, Adzuna API and SQLAlchemy.">
+  <meta name="theme-color" content="#0b0d0c">
+  <meta property="og:title" content="JobPilot AI | Deepak Kumar">
+  <meta property="og:description" content="A full-stack job discovery and profile-matching application.">
+  <title>JobPilot AI | Deepak Kumar</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .case-wrap{max-width:1000px;padding-top:76px;padding-bottom:100px}
+    .case-hero{padding:30px 0 58px;border-bottom:1px solid #344034}
+    .case-kicker,.case-label,.case-meta-label{font:10px 'DM Mono',monospace;letter-spacing:.13em;color:#a7c879;text-transform:uppercase}
+    .case-title{max-width:900px;font-size:clamp(46px,8vw,82px);letter-spacing:-.055em;line-height:1.04;margin:22px 0}
+    .case-subtitle{font-size:clamp(18px,2.5vw,23px);color:#b7f36b;margin:0 0 20px}
+    .case-intro{max-width:760px;font-size:16px;line-height:1.9;color:#aab3aa;margin:0}
+    .case-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    .case-button{display:inline-flex;align-items:center;gap:12px;padding:13px 17px;border:1px solid #53634d;color:#e8eee7;text-decoration:none;font-size:12px;transition:.2s}
+    .case-button.primary{background:#b7f36b;color:#10150e;border-color:#b7f36b;font-weight:700}
+    .case-button:hover{border-color:#b7f36b;color:#b7f36b}
+    .case-button.primary:hover{background:#c8ff82;color:#10150e}
+    .case-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:42px}
+    .case-meta-item{border-left:1px solid #465342;padding-left:14px}
+    .case-meta-value{display:block;color:#e1e9df;font-size:13px;margin-top:8px;line-height:1.6}
+    .case-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:25px}
+    .case-tags span{border:1px solid #344034;padding:7px 10px;color:#c4d0c0;font:10px 'DM Mono',monospace}
+    .case-section{display:grid;grid-template-columns:180px minmax(0,1fr);gap:28px;padding:36px 0;border-bottom:1px solid #344034}
+    .case-section h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.035em;margin:0 0 14px}
+    .case-section p{color:#aab3aa;line-height:1.9;margin:0 0 14px;font-size:14px}
+    .case-section p:last-child{margin-bottom:0}
+    .case-list{padding-left:19px;margin:16px 0 0;color:#aab3aa}
+    .case-list li{padding:0 0 10px 5px;line-height:1.8;font-size:14px}
+    .architecture{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+    .architecture-card{padding:17px 14px;background:#141a14;border:1px solid #344034;min-height:125px}
+    .architecture-card b{display:block;color:#b7f36b;font:10px 'DM Mono',monospace;margin-bottom:12px}
+    .architecture-card strong{display:block;color:#e2e9df;font-size:13px;line-height:1.5}
+    .architecture-card small{display:block;color:#929d90;font-size:11px;line-height:1.6;margin-top:7px}
+    .engineering-note{padding:20px 22px;background:#141a14;border:1px solid #344034;margin-top:20px}
+    .engineering-note strong{display:block;color:#dce8d5;font-size:13px;margin-bottom:8px}
+    .engineering-note p{font-size:13px;margin:0}
+    .metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+    .metric{padding:18px;border:1px solid #344034;background:#141a14}
+    .metric strong{display:block;font-size:26px;color:#b7f36b;letter-spacing:-.04em}
+    .metric span{display:block;margin-top:7px;color:#aab3aa;font-size:11px;line-height:1.6}
+    .case-bottom{margin-top:54px;padding:28px;background:#141a14;border:1px solid #344034;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .case-bottom h2{font-size:22px;margin:9px 0 0}
+    .case-bottom a{color:#b7f36b;text-decoration:none;font-size:12px}
+    .case-footer{margin-top:30px}
+    @media(max-width:700px){
+      .case-wrap{padding-top:48px}
+      .case-section{grid-template-columns:1fr;gap:14px}
+      .case-meta{grid-template-columns:1fr 1fr}
+      .architecture{grid-template-columns:1fr}
+      .case-bottom{align-items:flex-start;flex-direction:column}
+    }
+    @media(max-width:420px){.case-meta,.metric-grid{grid-template-columns:1fr}.case-title{letter-spacing:-.045em}}
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <a class="wordmark" href="../index.html">DK<span>.</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="../index.html#work">Selected work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="../Deepak_Kumar_Applied_AI_Resume.pdf" target="_blank" rel="noopener">Résumé <span>↗</span></a>
+  </header>
+
+  <main class="wrap case-wrap">
+    <section class="case-hero">
+      <p class="case-kicker">PROJECT CASE STUDY / 01 — FULL-STACK PRODUCT</p>
+      <h1 class="case-title">JobPilot <em>AI.</em></h1>
+      <p class="case-subtitle">Job discovery · Profile matching · Freshness filtering</p>
+      <p class="case-intro">A full-stack job discovery and profile-matching application built to make it easier to find relevant opportunities without repeatedly sorting through fragmented listings. JobPilot AI combines an external Adzuna job feed with a Flask REST API, a Vue.js interface and a SQLAlchemy-backed data layer.</p>
+      <div class="case-tags">
+        <span>Python</span><span>Flask</span><span>Vue.js</span><span>JavaScript</span><span>REST APIs</span><span>SQLAlchemy</span><span>SQLite</span><span>Pytest</span>
+      </div>
+      <div class="case-actions">
+        <a class="case-button primary" href="https://jobpilot-ai-flax.vercel.app/" target="_blank" rel="noopener">Open live application <span>↗</span></a>
+        <a class="case-button" href="https://github.com/22F3000107/jobpilot-ai" target="_blank" rel="noopener">View source on GitHub <span>↗</span></a>
+        <a class="case-button" href="../index.html#work">Back to selected work <span>↗</span></a>
+      </div>
+      <div class="case-meta">
+        <div class="case-meta-item"><span class="case-meta-label">PROJECT TYPE</span><span class="case-meta-value">Full-stack web application</span></div>
+        <div class="case-meta-item"><span class="case-meta-label">FRONTEND</span><span class="case-meta-value">Vue.js / JavaScript</span></div>
+        <div class="case-meta-item"><span class="case-meta-label">BACKEND</span><span class="case-meta-value">Python / Flask / SQLAlchemy</span></div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-label">01 / THE PROBLEM</div>
+      <div>
+        <h2>Finding relevant, recent jobs takes too much manual effort.</h2>
+        <p>Job seekers often have to move between different listings and repeatedly check whether an opportunity matches their interests and is still recent. JobPilot AI explores a more focused workflow: bring job-feed data into one application, let users set preferences and make filtering and relevance easier to manage.</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-label">02 / PRODUCT</div>
+      <div>
+        <h2>A connected frontend, API and data layer.</h2>
+        <p>The application is structured as a Vue.js frontend communicating with a Flask REST API. The backend integrates an external Adzuna job feed and uses SQLAlchemy with SQLite for application data.</p>
+        <div class="architecture">
+          <div class="architecture-card"><b>01 / PRESENTATION</b><strong>Vue.js frontend</strong><small>Job discovery, profile preferences, filters and saved-job interactions.</small></div>
+          <div class="architecture-card"><b>02 / APPLICATION</b><strong>Flask REST API</strong><small>Request handling, external job-feed integration and matching/filtering logic.</small></div>
+          <div class="architecture-card"><b>03 / DATA</b><strong>SQLAlchemy + SQLite</strong><small>Application persistence and structured access to stored records.</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-label">03 / FEATURES</div>
+      <div>
+        <h2>Designed around a job seeker's workflow.</h2>
+        <ul class="case-list">
+          <li><strong>Profile management:</strong> users can maintain profile information and search preferences.</li>
+          <li><strong>External job feed:</strong> integrates the Adzuna API to retrieve job listings.</li>
+          <li><strong>Filtering and discovery:</strong> supports narrowing listings using search preferences and freshness windows.</li>
+          <li><strong>Profile-based relevance:</strong> generates application-level match scores to help compare a listing against a user's profile.</li>
+          <li><strong>Saved jobs:</strong> supports keeping track of opportunities for later review.</li>
+        </ul>
+        <div class="engineering-note">
+          <strong>Interpreting match scores</strong>
+          <p>These are application-generated relevance indicators to support sorting and review. They are not predictions of interview selection, hiring probability or employer decisions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-label">04 / ENGINEERING</div>
+      <div>
+        <h2>Handling dates defensively across time zones.</h2>
+        <p>A key backend task was making job freshness filtering predictable when external listing timestamps are inconsistent. I implemented a date-range helper to evaluate listings against configurable windows of 1, 3, 7 and 30 days.</p>
+        <ul class="case-list">
+          <li>Handled timezone-aware and timezone-naive date values consistently.</li>
+          <li>Rejected missing, invalid and future-dated timestamps rather than treating them as fresh listings.</li>
+          <li>Kept the date comparison logic in a reusable helper so it could be tested independently.</li>
+          <li>Added automated regression tests for freshness-filter edge cases.</li>
+        </ul>
+        <div class="metric-grid">
+          <div class="metric"><strong>7</strong><span>Automated regression tests reported passing during development.</span></div>
+          <div class="metric"><strong>4</strong><span>Supported freshness windows: 1, 3, 7 and 30 days.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-label">05 / TESTING</div>
+      <div>
+        <h2>Testing edge cases, not only the happy path.</h2>
+        <p>The freshness helper was tested against date inputs that can cause incorrect filtering in real applications, including missing values, malformed timestamps, future dates and timezone differences. Seven automated tests passed in the recorded development test run.</p>
+        <p>This testing supports the date-filtering logic; it should not be interpreted as a claim of comprehensive end-to-end test coverage for every application feature.</p>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <div class="case-label">06 / SCOPE & NEXT STEPS</div>
+      <div>
+        <h2>A working portfolio application with room to grow.</h2>
+        <p>JobPilot AI is a deployed portfolio project with a live frontend and a backend configured separately. The current documented external job-feed integration is Adzuna. Direct integrations with LinkedIn, Naukri or Indeed, scheduled two-hour searches, email digests and LLM-based hybrid matching should not be assumed to be implemented features.</p>
+        <p>Potential next steps include expanding verified job sources, improving matching transparency and strengthening automated integration tests.</p>
+      </div>
+    </section>
+
+    <section class="case-bottom">
+      <div>
+        <p class="case-label">MORE PROJECTS</p>
+        <h2>Explore the rest of my work.</h2>
+      </div>
+      <a href="../index.html#work">← Back to selected projects</a>
+    </section>
+  </main>
+
+  <footer class="footer wrap case-footer">
+    <a class="wordmark" href="../index.html">DK<span>.</span></a>
+    <span>DEEPAK KUMAR · APPLIED AI & PYTHON DEVELOPMENT</span>
+    <a href="#top">BACK TO TOP ↑</a>
+    <span>© 2026</span>
+  </footer>
+</body>
+</html>

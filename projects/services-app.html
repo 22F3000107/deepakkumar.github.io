@@ -1,95 +1,312 @@
-```html id="services01"
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+  <meta name="description" content="Household Services Application — a Flask and Vue.js platform for household service discovery, booking, and role-based workflows.">
   <title>Household Services App | Deepak Kumar</title>
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
+  <style>
+    .case-study {
+      width: min(100% - 40px, 980px);
+      margin: 0 auto;
+      padding: 64px 0 88px;
+      color: var(--text, #edf2ef);
+    }
+    .case-study a { color: inherit; }
+    .case-study .eyebrow {
+      color: #a6e6bf;
+      font: 500 12px "DM Mono", monospace;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .case-study h1 {
+      max-width: 820px;
+      margin: 0;
+      font: 800 clamp(2.35rem, 6vw, 4.6rem)/1.05 "Manrope", sans-serif;
+      letter-spacing: -.055em;
+    }
+    .case-study .lede {
+      max-width: 720px;
+      margin: 22px 0 30px;
+      color: var(--muted, #aab7b0);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      line-height: 1.8;
+    }
+    .case-study .hero-panel {
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 34px;
+      padding: clamp(24px, 5vw, 44px);
+      border: 1px solid rgba(166, 230, 191, .22);
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(166,230,191,.18), transparent 35%),
+        linear-gradient(135deg, #17211e, #263a32 65%, #1a2823);
+      overflow: hidden;
+    }
+    .case-study .hero-label {
+      color: #a6e6bf;
+      font: 500 11px "DM Mono", monospace;
+      letter-spacing: .14em;
+    }
+    .case-study .hero-title {
+      color: #eaf7ef;
+      font: 800 clamp(1.6rem, 4vw, 2.7rem)/1.1 "Manrope", sans-serif;
+      letter-spacing: -.04em;
+    }
+    .case-study .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+    .case-study .hero-meta span, .case-study .tag {
+      border: 1px solid rgba(166,230,191,.24);
+      border-radius: 999px;
+      padding: 7px 11px;
+      color: #c7e8d2;
+      font: 11px "DM Mono", monospace;
+    }
+    .case-study .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(220px, .65fr);
+      gap: 42px;
+      margin-top: 54px;
+    }
+    .case-study section { margin-bottom: 38px; }
+    .case-study h2 {
+      margin: 0 0 14px;
+      color: var(--text, #edf2ef);
+      font: 700 1.35rem "Manrope", sans-serif;
+      letter-spacing: -.025em;
+    }
+    .case-study p, .case-study li {
+      color: var(--muted, #aab7b0);
+      line-height: 1.85;
+      font-size: .97rem;
+    }
+    .case-study ul { padding-left: 20px; margin: 12px 0 0; }
+    .case-study li { padding: 4px 0; }
+    .case-study .side-card {
+      padding: 22px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border, rgba(255,255,255,.12));
+      border-radius: 16px;
+      background: rgba(255,255,255,.025);
+    }
+    .case-study .side-card h3 {
+      margin: 0 0 14px;
+      font: 700 1rem "Manrope", sans-serif;
+    }
+    .case-study .tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .case-study .fact {
+      padding: 10px 0;
+      border-top: 1px solid var(--border, rgba(255,255,255,.1));
+    }
+    .case-study .fact:first-of-type { border-top: 0; }
+    .case-study .fact strong {
+      display: block;
+      color: var(--text, #edf2ef);
+      font-size: .9rem;
+      margin-bottom: 4px;
+    }
+    .case-study .fact span {
+      color: var(--muted, #aab7b0);
+      font-size: .85rem;
+      line-height: 1.6;
+    }
+    .case-study .workflow {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .case-study .step {
+      min-height: 112px;
+      padding: 16px;
+      border: 1px solid var(--border, rgba(255,255,255,.12));
+      border-radius: 14px;
+      background: rgba(255,255,255,.025);
+    }
+    .case-study .step small {
+      color: #a6e6bf;
+      font: 11px "DM Mono", monospace;
+    }
+    .case-study .step strong {
+      display: block;
+      margin-top: 10px;
+      color: var(--text, #edf2ef);
+      font-size: .9rem;
+    }
+    .case-study .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .case-study .action-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid rgba(166,230,191,.45);
+      border-radius: 999px;
+      color: #c7e8d2;
+      text-decoration: none;
+      font: 600 .85rem "Manrope", sans-serif;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .case-study .action-link.primary {
+      background: #a6e6bf;
+      color: #102019;
+      border-color: #a6e6bf;
+    }
+    .case-study .action-link:hover { transform: translateY(-2px); }
+    .case-study .note {
+      padding: 16px 18px;
+      border-left: 2px solid #a6e6bf;
+      background: rgba(166,230,191,.06);
+      border-radius: 0 12px 12px 0;
+    }
+    .case-study .note p { margin: 0; font-size: .9rem; }
+    .case-study .back-link {
+      display: inline-block;
+      margin-top: 38px;
+      color: #a6e6bf;
+      text-decoration: none;
+      font: 500 12px "DM Mono", monospace;
+    }
+    @media (max-width: 720px) {
+      .case-study { width: min(100% - 28px, 980px); padding-top: 42px; }
+      .case-study .content-grid { grid-template-columns: 1fr; gap: 4px; margin-top: 38px; }
+      .case-study .workflow { grid-template-columns: 1fr; }
+      .case-study .step { min-height: auto; }
+    }
+  </style>
 </head>
 
 <body>
-
-  <section class="project-page">
-
+  <main class="case-study">
+    <div class="eyebrow">Full-stack application · Case study</div>
     <h1>Household Services App</h1>
-
-    <p class="project-subtitle">
-      Full-stack household services booking and management platform
+    <p class="lede">
+      A web application for discovering household services and managing bookings,
+      built around role-based workflows and a Python backend.
     </p>
 
-    <img src="../images/services-app.jpg" alt="Household Services App" class="project-banner">
-
-    <div class="project-details">
-
-      <h2>Overview</h2>
-
-      <p>
-        The Household Services Application is a modern multi-user web platform
-        designed for booking and managing household services such as electrician,
-        AC repair, plumbing, and cleaning services with secure role-based access
-        and service tracking workflows.
-      </p>
-
-      <h2>Tech Stack</h2>
-
-      <div class="tech-stack">
-
-        <span>Flask</span>
-        <span>Vue.js</span>
-        <span>PostgreSQL</span>
-        <span>Redis</span>
-        <span>Celery</span>
-        <span>Docker</span>
-
+    <div class="hero-panel" role="img" aria-label="Household Services application case study visual">
+      <div class="hero-label">SERVICE DISCOVERY / BOOKING WORKFLOWS</div>
+      <div class="hero-title">From service discovery<br>to booking management.</div>
+      <div class="hero-meta">
+        <span>FLASK</span><span>VUE.JS</span><span>SQLITE</span><span>SQLALCHEMY</span><span>REDIS</span><span>CELERY</span>
       </div>
-
-      <h2>Key Features</h2>
-
-      <ul>
-
-        <li>Role-based access for Admins, Customers, and Service Professionals</li>
-
-        <li>Service booking and request management workflows</li>
-
-        <li>RESTful APIs for backend communication</li>
-
-        <li>Redis caching and Celery async task processing</li>
-
-        <li>Secure authentication and service tracking system</li>
-
-      </ul>
-
-      <h2>Challenges</h2>
-
-      <p>
-        Designing scalable backend workflows and handling asynchronous task
-        processing for notifications, booking updates, and service management
-        were key technical challenges during development.
-      </p>
-
-      <h2>Outcome</h2>
-
-      <p>
-        Successfully developed and deployed a scalable household services
-        platform while optimizing backend workflows and reducing average
-        service response time by 35%.
-      </p>
-
-      <a href="https://github.com/22F3000107/Household-Services-Application-2" target="_blank">
-
-        <button>View GitHub Repository</button>
-
-      </a>
-
     </div>
 
-  </section>
+    <div class="content-grid">
+      <div class="main-content">
+        <section>
+          <h2>Project overview</h2>
+          <p>
+            The Household Services Application is a multi-user web application
+            focused on household service discovery, booking, and request management.
+            It brings customer-facing service workflows and service-provider
+            interactions together through a Flask backend and Vue.js frontend.
+          </p>
+        </section>
 
+        <section>
+          <h2>Problem and approach</h2>
+          <p>
+            Household service requests involve several connected steps: finding
+            an appropriate service, submitting a request, and coordinating its
+            progress. The project addresses these workflows through a structured
+            application with role-based access and API-driven communication between
+            the frontend and backend.
+          </p>
+        </section>
+
+        <section>
+          <h2>Application workflow</h2>
+          <div class="workflow">
+            <div class="step"><small>01 / DISCOVER</small><strong>Browse available services</strong></div>
+            <div class="step"><small>02 / REQUEST</small><strong>Create and manage bookings</strong></div>
+            <div class="step"><small>03 / COORDINATE</small><strong>Support role-based service workflows</strong></div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Key engineering work</h2>
+          <ul>
+            <li>Implemented frontend and backend communication through REST API workflows.</li>
+            <li>Worked with role-based application flows for customers, administrators, and service professionals.</li>
+            <li>Used SQLAlchemy with a relational database for application data management.</li>
+            <li>Worked with Redis and Celery for supporting background-task workflows.</li>
+            <li>Structured the application around service discovery, booking, and request management.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Technology stack</h2>
+          <div class="tag-list">
+            <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Vue.js</span>
+            <span class="tag">REST APIs</span><span class="tag">SQLAlchemy</span><span class="tag">SQLite</span>
+            <span class="tag">Redis</span><span class="tag">Celery</span><span class="tag">Bootstrap</span>
+          </div>
+        </section>
+
+        <section>
+          <h2>What I learned</h2>
+          <p>
+            This project provided hands-on experience connecting a Vue.js
+            interface to Flask APIs, organizing multi-role workflows, and working
+            with relational data and background-task tools in a full-stack
+            application.
+          </p>
+        </section>
+
+        <section class="note">
+          <p>
+            <strong>Project scope:</strong> This page describes the application
+            implementation and technologies used. It does not claim measured
+            performance improvements or production-scale deployment.
+          </p>
+        </section>
+      </div>
+
+      <aside>
+        <div class="side-card">
+          <h3>Project snapshot</h3>
+          <div class="fact"><strong>Category</strong><span>Full-stack web application</span></div>
+          <div class="fact"><strong>Backend</strong><span>Python · Flask · REST APIs</span></div>
+          <div class="fact"><strong>Frontend</strong><span>Vue.js · Bootstrap</span></div>
+          <div class="fact"><strong>Data and tasks</strong><span>SQLite · SQLAlchemy · Redis · Celery</span></div>
+        </div>
+        <div class="side-card">
+          <h3>Core areas</h3>
+          <div class="tag-list">
+            <span class="tag">Service discovery</span>
+            <span class="tag">Booking workflows</span>
+            <span class="tag">Role-based access</span>
+            <span class="tag">Backend APIs</span>
+            <span class="tag">Background tasks</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="actions">
+      <a class="action-link primary" href="https://github.com/22F3000107/Household-Services-Application-2" target="_blank" rel="noopener noreferrer">View GitHub Repository ↗</a>
+    </div>
+
+    <a class="back-link" href="../index.html">← BACK TO PORTFOLIO</a>
+  </main>
 </body>
-
 </html>
-```

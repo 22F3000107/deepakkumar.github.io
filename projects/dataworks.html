@@ -1,91 +1,176 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DataWorks Automation case study by Deepak Kumar: a Python and Flask project exploring LLM-assisted multi-step backend workflows.">
+  <meta name="theme-color" content="#0b0d0c">
+  <meta property="og:title" content="DataWorks Automation | Deepak Kumar">
+  <meta property="og:description" content="Exploring LLM-assisted workflow orchestration and backend automation.">
   <title>DataWorks Automation | Deepak Kumar</title>
-
   <link rel="stylesheet" href="../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .case-wrap{max-width:1000px;padding-top:76px;padding-bottom:100px}
+    .case-hero{padding:30px 0 58px;border-bottom:1px solid #344034}
+    .case-kicker,.case-label,.case-meta-label{font:10px 'DM Mono',monospace;letter-spacing:.13em;color:#a7c879;text-transform:uppercase}
+    .case-title{max-width:900px;font-size:clamp(42px,7vw,76px);letter-spacing:-.055em;line-height:1.04;margin:22px 0}
+    .case-subtitle{font-size:clamp(18px,2.5vw,23px);color:#b7f36b;margin:0 0 20px}
+    .case-intro{max-width:760px;font-size:16px;line-height:1.9;color:#aab3aa;margin:0}
+    .case-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    .case-button{display:inline-flex;align-items:center;gap:12px;padding:13px 17px;border:1px solid #53634d;color:#e8eee7;text-decoration:none;font-size:12px;transition:.2s}
+    .case-button.primary{background:#b7f36b;color:#10150e;border-color:#b7f36b;font-weight:700}
+    .case-button:hover{border-color:#b7f36b;color:#b7f36b}
+    .case-button.primary:hover{background:#c8ff82;color:#10150e}
+    .case-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:42px}
+    .case-meta-item{border-left:1px solid #465342;padding-left:14px}
+    .case-meta-value{display:block;color:#e1e9df;font-size:13px;margin-top:8px;line-height:1.6}
+    .case-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:25px}
+    .case-tags span{border:1px solid #344034;padding:7px 10px;color:#c4d0c0;font:10px 'DM Mono',monospace}
+    .case-section{display:grid;grid-template-columns:180px minmax(0,1fr);gap:28px;padding:36px 0;border-bottom:1px solid #344034}
+    .case-section h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.035em;margin:0 0 14px}
+    .case-section p{color:#aab3aa;line-height:1.9;margin:0 0 14px;font-size:14px}
+    .case-section p:last-child{margin-bottom:0}
+    .case-list{padding-left:19px;margin:16px 0 0;color:#aab3aa}
+    .case-list li{padding:0 0 10px 5px;line-height:1.8;font-size:14px}
+    .workflow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+    .workflow-step{min-height:120px;padding:16px 13px;background:#141a14;border:1px solid #344034}
+    .workflow-step b{display:block;color:#b7f36b;font:10px 'DM Mono',monospace;margin-bottom:13px}
+    .workflow-step strong{display:block;color:#e2e9df;font-size:13px;line-height:1.5}
+    .workflow-step small{display:block;color:#929d90;font-size:11px;line-height:1.6;margin-top:7px}
+    .engineering-note{padding:20px 22px;background:#141a14;border:1px solid #344034;margin-top:20px}
+    .engineering-note strong{display:block;color:#dce8d5;font-size:13px;margin-bottom:8px}
+    .engineering-note p{font-size:13px;margin:0}
+    .case-bottom{margin-top:54px;padding:28px;background:#141a14;border:1px solid #344034;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .case-bottom h2{font-size:22px;margin:9px 0 0}
+    .case-bottom a{color:#b7f36b;text-decoration:none;font-size:12px}
+    .case-footer{margin-top:30px}
+    @media(max-width:760px){.workflow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:700px){
+      .case-wrap{padding-top:48px}
+      .case-section{grid-template-columns:1fr;gap:14px}
+      .case-meta{grid-template-columns:1fr 1fr}
+      .case-bottom{align-items:flex-start;flex-direction:column}
+    }
+    @media(max-width:480px){.workflow,.case-meta{grid-template-columns:1fr}.case-title{letter-spacing:-.045em}}
+  </style>
 </head>
-
 <body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <a class="wordmark" href="../index.html">DK<span>.</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="../index.html#work">Selected work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="../Deepak_Kumar_Applied_AI_Resume.pdf" target="_blank" rel="noopener">Résumé <span>↗</span></a>
+  </header>
 
-  <section class="project-page">
-
-    <h1>DataWorks Automation</h1>
-
-    <p class="project-subtitle">
-      LLM-powered agentic AI workflow automation system
-    </p>
-
-    <img src="../images/dataworks.jpg" alt="DataWorks Automation" class="project-banner">
-
-    <div class="project-details">
-
-      <h2>Overview</h2>
-
-      <p>
-        DataWorks Automation is an LLM-powered agentic AI system capable of
-        autonomously interpreting natural language instructions and executing
-        multi-step workflows including OCR, transcription, and web scraping.
-      </p>
-
-      <h2>Tech Stack</h2>
-
-      <div class="tech-stack">
-
-        <span>Python</span>
-        <span>Flask</span>
-        <span>Docker</span>
-        <span>LLMs</span>
-        <span>OCR</span>
-
+  <main class="wrap case-wrap">
+    <section class="case-hero">
+      <p class="case-kicker">PROJECT CASE STUDY / 03 — AUTOMATION</p>
+      <h1 class="case-title">DataWorks<br><em>Automation.</em></h1>
+      <p class="case-subtitle">LLM integration · Backend workflows · Task orchestration</p>
+      <p class="case-intro">A Python and Flask project exploring how an LLM-powered system can interpret natural-language instructions and coordinate multi-step backend tasks. The project brings together model integration, web extraction and document-oriented processing workflows.</p>
+      <div class="case-tags">
+        <span>Python</span><span>Flask</span><span>REST APIs</span><span>LLM Integration</span><span>Web Extraction</span><span>Docker Exposure</span>
       </div>
+      <div class="case-actions">
+        <a class="case-button primary" href="https://github.com/22F3000107/dataworks-automation" target="_blank" rel="noopener">View source on GitHub <span>↗</span></a>
+        <a class="case-button" href="../index.html#work">Back to selected work <span>↗</span></a>
+      </div>
+      <div class="case-meta">
+        <div class="case-meta-item"><span class="case-meta-label">PROJECT TYPE</span><span class="case-meta-value">AI-assisted backend automation</span></div>
+        <div class="case-meta-item"><span class="case-meta-label">CORE STACK</span><span class="case-meta-value">Python / Flask / LLM APIs</span></div>
+        <div class="case-meta-item"><span class="case-meta-label">FOCUS</span><span class="case-meta-value">Modular multi-step workflows</span></div>
+      </div>
+    </section>
 
-      <h2>Key Features</h2>
+    <section class="case-section">
+      <div class="case-label">01 / THE IDEA</div>
+      <div>
+        <h2>Turn natural-language requests into backend work.</h2>
+        <p>Many repetitive digital tasks involve several distinct operations: understanding a request, selecting an appropriate operation, processing input data and returning a useful result. DataWorks Automation explores an LLM-assisted approach to coordinating these steps through a Python backend.</p>
+        <p>The project is focused on the software workflow around model use—not simply sending a prompt and displaying a response.</p>
+      </div>
+    </section>
 
-      <ul>
+    <section class="case-section">
+      <div class="case-label">02 / IMPLEMENTATION</div>
+      <div>
+        <h2>Exploring modular backend task execution.</h2>
+        <p>The project combines a Flask-based backend with LLM integration and task-oriented processing components. The broader project scope includes web extraction, document processing, transcription and reporting workflows.</p>
+        <ul class="case-list">
+          <li><strong>Backend layer:</strong> use Python and Flask to structure application routes and backend operations.</li>
+          <li><strong>LLM integration:</strong> connect language-model capabilities to the application workflow.</li>
+          <li><strong>Task-oriented processing:</strong> organize supported operations such as extraction and document-oriented processing into distinct steps.</li>
+          <li><strong>API-oriented design:</strong> expose backend functionality through application endpoints.</li>
+          <li><strong>Development environment:</strong> Docker exposure as part of the project's development/tooling context.</li>
+        </ul>
+      </div>
+    </section>
 
-        <li>Natural language workflow execution</li>
+    <section class="case-section">
+      <div class="case-label">03 / WORKFLOW</div>
+      <div>
+        <h2>Separate instruction handling from task execution.</h2>
+        <p>At a conceptual level, the system is organized around a sequence of stages. The exact tools and operations available depend on the implemented modules in the repository.</p>
+        <div class="workflow">
+          <div class="workflow-step"><b>STEP 01</b><strong>Receive instruction</strong><small>Accept a natural-language task request.</small></div>
+          <div class="workflow-step"><b>STEP 02</b><strong>Interpret request</strong><small>Use the LLM integration to help determine the task intent.</small></div>
+          <div class="workflow-step"><b>STEP 03</b><strong>Run backend task</strong><small>Route to the relevant implemented processing operation.</small></div>
+          <div class="workflow-step"><b>STEP 04</b><strong>Return result</strong><small>Provide the task output through the application workflow.</small></div>
+        </div>
+        <div class="engineering-note">
+          <strong>Implementation note</strong>
+          <p>This diagram describes the high-level workflow direction, not a claim that every listed task type is fully automated or available in every deployment.</p>
+        </div>
+      </div>
+    </section>
 
-        <li>Prompt orchestration pipelines</li>
+    <section class="case-section">
+      <div class="case-label">04 / ENGINEERING</div>
+      <div>
+        <h2>Why modularity matters in AI-assisted systems.</h2>
+        <p>Separating request interpretation from backend execution makes the workflow easier to inspect and maintain. It also creates clearer places to handle invalid inputs, unavailable tools and failures in individual processing steps.</p>
+        <p>LLM output should be treated as an input to application logic rather than trusted as executable instruction by default. Backend operations need their own validation and error handling.</p>
+      </div>
+    </section>
 
-        <li>Tool-calling AI workflows</li>
+    <section class="case-section">
+      <div class="case-label">05 / LEARNINGS</div>
+      <div>
+        <h2>AI features depend on reliable software around them.</h2>
+        <p>This project helped develop practical understanding of integrating LLM APIs into a backend application and thinking about multi-step task execution. It reinforced the value of clear module boundaries, explicit tool responsibilities and predictable result handling.</p>
+      </div>
+    </section>
 
-        <li>OCR and transcription integration</li>
+    <section class="case-section">
+      <div class="case-label">06 / SCOPE & LIMITATIONS</div>
+      <div>
+        <h2>Describe the implementation, not an assumed production system.</h2>
+        <p>This case study presents the project's design direction and known technology scope. It does not claim production-scale deployment, autonomous execution across arbitrary tools, benchmark performance or verified business impact.</p>
+        <p>Specific modules, supported file types, integrations and execution paths should be confirmed against the current repository before being described as completed features.</p>
+      </div>
+    </section>
 
-        <li>Dockerized backend deployment</li>
+    <section class="case-bottom">
+      <div>
+        <p class="case-label">MORE PROJECTS</p>
+        <h2>Explore the rest of my work.</h2>
+      </div>
+      <a href="../index.html#work">← Back to selected projects</a>
+    </section>
+  </main>
 
-      </ul>
-
-      <h2>Challenges</h2>
-
-      <p>
-        One of the major challenges was improving reliability in autonomous
-        task execution and designing modular prompt orchestration pipelines
-        for multi-step workflows.
-      </p>
-
-      <h2>Outcome</h2>
-
-      <p>
-        Successfully developed a scalable AI workflow system capable of handling
-        intelligent task execution across multiple automation pipelines.
-      </p>
-
-      <a href="https://github.com/22F3000107/dataworks-automation" target="_blank">
-
-        <button>View GitHub Repository</button>
-
-      </a>
-
-    </div>
-
-  </section>
-
+  <footer class="footer wrap case-footer">
+    <a class="wordmark" href="../index.html">DK<span>.</span></a>
+    <span>DEEPAK KUMAR · APPLIED AI & PYTHON DEVELOPMENT</span>
+    <a href="#top">BACK TO TOP ↑</a>
+    <span>© 2026</span>
+  </footer>
 </body>
-
 </html>
-
